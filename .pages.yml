@@ -210,7 +210,6 @@ content:
           - { name: heading, label: Heading, type: string, required: true }
           - { name: text, label: Text, type: text, required: true }
           - { name: ctaLabel, label: Line above the contact details, type: string, required: true, description: 'Email, phone and LinkedIn are taken from Company information.' }
-          - { name: emailSubject, label: Email subject, type: string, description: 'Pre-filled subject when visitors click the email address.' }
 
       - name: home-testimonials
         label: 9. Client quotes

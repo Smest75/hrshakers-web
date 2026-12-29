@@ -124,7 +124,6 @@ const homeContact = section('contact', z.object({
   ...eyebrowHeading,
   text: text,
   ctaLabel: text,
-  emailSubject: optionalText,
 }));
 
 const homeTestimonials = section('testimonials', z.object({

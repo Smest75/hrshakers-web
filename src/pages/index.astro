@@ -18,7 +18,7 @@ const heroBg = await getImage({ src: heroBackground, width: 1440, format: 'webp'
 const founderImage = await getImage({ src: home.founder.photo, width: 400, format: 'jpg' });
 
 const { hero, challenges, services, story, founder, why, faq, contact, testimonials } = home;
-const mailto = `mailto:${company.email}${contact.emailSubject ? `?subject=${encodeURIComponent(contact.emailSubject)}` : ''}`;
+const mailto = `mailto:${company.email}`;
 
 const jsonLd = schema.graph([
   schema.organization(company, site, new URL('/apple-touch-icon.png', site).toString()),

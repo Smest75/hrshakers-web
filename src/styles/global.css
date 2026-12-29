@@ -283,12 +283,12 @@ section { position: relative; }
 
 /* Story */
 .story-chapter + .story-chapter { margin-top: 44px; }
-.story-chapter { display: grid; grid-template-columns: minmax(0, 640px) 150px; gap: 40px; align-items: start; }
-.chapter-art { width: 150px; aspect-ratio: 1; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; }
+.story-chapter { display: grid; grid-template-columns: 150px minmax(0, 640px); gap: 40px; align-items: start; }
+.chapter-art { order: -1; width: 150px; aspect-ratio: 1; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; }
 .chapter-art svg { width: 84%; height: 84%; }
 @media (max-width: 1040px) {
   .story-chapter { grid-template-columns: 1fr; gap: 16px; }
-  .chapter-art { order: -1; width: 112px; }
+  .chapter-art { width: 112px; }
 }
 .story-chapter h3 { font-size: 24px; line-height: 1.25; margin: 0 0 14px; }
 .story-text .story-question { font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--ink); margin-top: 26px; }
