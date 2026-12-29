@@ -2,7 +2,7 @@
 // Decorative illustrations for the three "Our story" chapters, in the same
 // flat style as the hero and Why illustrations. n = chapter number (1–3).
 // 1: people at the heart of the business · 2: a young leader facing a
-// more experienced team · 3: looking in the mirror.
+// more experienced team · 3: a team looking in the mirror together.
 interface Props { n: number }
 const { n } = Astro.props;
 // One person: head + body, drawn at x 74–106, y 4–90 (centre x 90, feet y 90).
@@ -43,20 +43,26 @@ const body = 'M78 90 C76 72 74 60 74 50 C74 26 106 26 106 50 C106 60 104 72 102 
 )}
 {n === 3 && (
   <svg viewBox="0 0 180 180" aria-hidden="true" focusable="false">
-    <defs><clipPath id="storyMirror"><ellipse cx="124" cy="82" rx="31" ry="47"/></clipPath></defs>
-    <g transform="translate(0 -14)">
+    <defs><clipPath id="storyMirror"><ellipse cx="90" cy="76" rx="46" ry="58"/></clipPath></defs>
     <path d="M10 160 H170" stroke="#86D3CD" stroke-width="5" stroke-linecap="round"/>
-    <path d="M124 132 V158 M108 158 H140" stroke="#2DBAB2" stroke-width="6" stroke-linecap="round"/>
-    <ellipse cx="124" cy="82" rx="31" ry="47" fill="#EAF6F4"/>
-    <g clip-path="url(#storyMirror)">
-      <g transform="translate(65.5 63.5) scale(0.65)" opacity="0.45"><circle cx="90" cy="14" r="10" fill="#E8603C"/><path d={body} fill="#E8603C"/></g>
+    <path d="M56 126 L46 160 M124 126 L134 160" stroke="#2DBAB2" stroke-width="6" stroke-linecap="round"/>
+    <ellipse cx="90" cy="76" rx="46" ry="58" fill="#EAF6F4"/>
+    <g clip-path="url(#storyMirror)" opacity="0.42">
+        <g transform="translate(30.6 70.6) scale(0.46)"><circle cx="90" cy="14" r="10" fill="#4A7FC1"/><path d={body} fill="#4A7FC1"/></g>
+        <g transform="translate(42.6 70.6) scale(0.46)"><circle cx="90" cy="14" r="10" fill="#86D3CD"/><path d={body} fill="#86D3CD"/></g>
+        <g transform="translate(54.6 70.6) scale(0.46)"><circle cx="90" cy="14" r="10" fill="#E8603C"/><path d={body} fill="#E8603C"/></g>
+        <g transform="translate(66.6 70.6) scale(0.46)"><circle cx="90" cy="14" r="10" fill="#E3A72F"/><path d={body} fill="#E3A72F"/></g>
     </g>
-    <path d="M104 58 q-4 16 0 34" stroke="#FFFFFF" stroke-width="5" fill="none" stroke-linecap="round"/>
-    <ellipse cx="124" cy="82" rx="34" ry="50" fill="none" stroke="#2DBAB2" stroke-width="6"/>
-    <g transform="translate(-31 79) scale(0.9)"><circle cx="90" cy="14" r="10" fill="#E8603C"/><path d={body} fill="#E8603C"/></g>
-    <circle class="twinkle" cx="22" cy="40" r="3" fill="#3B78C4"/>
-    <circle class="twinkle t2" cx="70" cy="22" r="2.5" fill="#EBB52F"/>
-    <circle class="twinkle t3" cx="168" cy="28" r="3" fill="#D9363E"/>
+    <path d="M60 46 q-6 18 -2 40" stroke="#FFFFFF" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="90" cy="76" rx="49" ry="61" fill="none" stroke="#2DBAB2" stroke-width="6"/>
+    <g style="isolation:isolate">
+        <g transform="translate(4.2 104.2) scale(0.62)" style="mix-blend-mode:multiply"><circle cx="90" cy="14" r="10" fill="#4A7FC1"/><path d={body} fill="#4A7FC1"/></g>
+        <g transform="translate(24.2 104.2) scale(0.62)" style="mix-blend-mode:multiply"><circle cx="90" cy="14" r="10" fill="#86D3CD"/><path d={body} fill="#86D3CD"/></g>
+        <g transform="translate(44.2 104.2) scale(0.62)" style="mix-blend-mode:multiply"><circle cx="90" cy="14" r="10" fill="#E8603C"/><path d={body} fill="#E8603C"/></g>
+        <g transform="translate(64.2 104.2) scale(0.62)" style="mix-blend-mode:multiply"><circle cx="90" cy="14" r="10" fill="#E3A72F"/><path d={body} fill="#E3A72F"/></g>
     </g>
+    <circle class="twinkle" cx="20" cy="30" r="3" fill="#3B78C4"/>
+    <circle class="twinkle t2" cx="160" cy="20" r="2.5" fill="#EBB52F"/>
+    <circle class="twinkle t3" cx="166" cy="96" r="3" fill="#D9363E"/>
   </svg>
 )}
