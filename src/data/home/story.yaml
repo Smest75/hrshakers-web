@@ -1,11 +1,17 @@
 eyebrow: Our story
 quote: People are the heart and engine of every business.
-paragraphs:
-- HR Shakers was founded on that simple conviction. Yet many organisations don't create the conditions for people, leaders and teams to perform at their best.
-- At the age of 21, I was asked to lead a small business unit in a very performance-oriented industry. I felt grateful, happy and proud. My courage probably outshone my humility about what it meant to be responsible for a P&L, 65 people and a leadership team where most were more experienced than me.
-- I met resistance and envy from some of my former peers, my leadership toolbox was limited, and my eagerness to perform was dominant. We engaged a team coach who challenged us, made us look in the mirror, helped us create psychological safety and find our way of working together. My biggest takeaway? Take time to reflect, listen and understand where other people come from. That job was the most challenging, yet most educational, "school" I have attended.
-- 'The school of life has continued with many exciting assignments around the world. The common denominator has been change leadership: business turnarounds and M&A, adapting culture and leadership habits to business strategy, talent management and helping teams find solutions to their challenges.'
-- 'What hinders team performance most often boils down to communication, collaboration and lack of clarity in and between teams. These are subjects largely within people''s control. The real question is: how willing are we to look in the mirror and reflect on our own development? My experience is that leaders and teams who have the courage to do so are those best set up for success.'
-- 'Years ago, an executive came to me after receiving poor leadership scores and said: "I''m not going to change – I''m too old for that." My spontaneous response: "I''m curious: what do you want your leadership legacy to be?"'
+chapters:
+- heading: A simple conviction
+  paragraphs:
+  - HR Shakers was founded on that simple conviction. Yet many organisations don't create the conditions for people, leaders and teams to perform at their best.
+- heading: Leading at 21
+  paragraphs:
+  - At the age of 21, I was asked to lead a small business unit in a very performance-oriented industry. I felt grateful, happy and proud. My courage probably outshone my humility about what it meant to be responsible for a P&L, 65 people and a leadership team where most were more experienced than me.
+  - I met resistance and envy from some of my former peers, my leadership toolbox was limited, and my eagerness to perform was dominant. We engaged a team coach who challenged us, made us look in the mirror, helped us create psychological safety and find our way of working together. My biggest takeaway? Take time to reflect, listen and understand where other people come from. That job was the most challenging, yet most educational, "school" I have attended.
+- heading: The school of life
+  paragraphs:
+  - 'The school of life has continued with many exciting assignments around the world. The common denominator has been change leadership: business turnarounds and M&A, adapting culture and leadership habits to business strategy, talent management and helping teams find solutions to their challenges.'
+  - 'What hinders team performance most often boils down to communication, collaboration and lack of clarity in and between teams. These are subjects largely within people''s control. The real question is: how willing are we to look in the mirror and reflect on our own development? My experience is that leaders and teams who have the courage to do so are those best set up for success.'
+  - 'Years ago, an executive came to me after receiving poor leadership scores and said: "I''m not going to change – I''m too old for that." My spontaneous response: "I''m curious: what do you want your leadership legacy to be?"'
 question: So – what do you want *your* legacy to be?
 signature: Trude Solvang

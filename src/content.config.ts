@@ -87,7 +87,10 @@ const homeServices = section('services', z.object({
 const homeStory = section('story', z.object({
   eyebrow: text,
   quote: text,
-  paragraphs: z.array(text).min(1),
+  chapters: z.array(z.object({
+    heading: optionalText,
+    paragraphs: z.array(text).min(1),
+  })).min(1),
   question: optionalText,
   signature: optionalText,
 }));

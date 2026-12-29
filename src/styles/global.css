@@ -260,10 +260,27 @@ section { position: relative; }
 .service-card:nth-child(4n+2) li::before { background: var(--coral); }
 .service-card:nth-child(4n+3) li::before { background: var(--blue); }
 .service-card:nth-child(4n+4) li::before { background: var(--yellow); }
+/* Mobile: the four services become one swipeable row; the next card peeks in
+   so it is clear there is more. Plain CSS scrolling, no JS. The row is
+   focusable (tabindex) so keyboard users can scroll it with the arrow keys. */
+.service-grid:focus-visible { outline-offset: -3px; }
+@media (max-width: 760px) {
+  .service-grid {
+    display: flex; gap: 14px; overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding-inline: 32px;
+    margin: 32px -32px 0; padding: 4px 32px 18px;
+  }
+  .service-card { flex: 0 0 min(86%, 420px); scroll-snap-align: start; padding: 24px 22px 22px; }
+}
+@media (max-width: 700px) {
+  .service-grid { margin-inline: -20px; padding-inline: 20px; scroll-padding-inline: 20px; }
+}
 .services-close { font-size: 17px; color: var(--text-soft); margin-top: 32px; }
 .services-close a { color: var(--turq-text); font-weight: 600; }
 
 /* Story */
+.story-chapter + .story-chapter { margin-top: 44px; }
+.story-chapter h3 { font-size: 24px; line-height: 1.25; margin: 0 0 14px; }
 .story-text .story-question { font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--ink); margin-top: 26px; }
 .story-text .story-question em { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .story-text .signature { font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--turq-text); margin-top: 8px; }

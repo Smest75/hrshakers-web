@@ -70,7 +70,7 @@ const jsonLd = schema.graph([
     <div class="wrap">
       <Eyebrow>{services.eyebrow}</Eyebrow>
       <h2 id="work-heading" class="section-heading" style="font-size:32px">{services.heading}</h2>
-      <div class="service-grid">
+      <div class="service-grid" role="region" aria-label="The four services" tabindex="0">
         {services.items.map((s) => (
           <article class="service-card">
             <h3>{s.title}</h3>
@@ -95,7 +95,12 @@ const jsonLd = schema.graph([
       </div>
       <div class="spine-body story-text">
         <blockquote class="pq pull"><p>{story.quote}</p></blockquote>
-        {story.paragraphs.map((p) => <p>{p}</p>)}
+        {story.chapters.map((c) => (
+          <div class="story-chapter">
+            {c.heading && <h3>{c.heading}</h3>}
+            {c.paragraphs.map((p) => <p>{p}</p>)}
+          </div>
+        ))}
         {story.question && <p class="story-question" set:html={inlineEmphasis(story.question)} />}
         {story.signature && <p class="signature">{story.signature}</p>}
       </div>

@@ -147,7 +147,14 @@ content:
         fields:
           - { name: eyebrow, label: Section label, type: string, required: true }
           - { name: quote, label: Large quote at the top, type: text, required: true }
-          - { name: paragraphs, label: Story (one entry per paragraph), type: text, list: true, required: true }
+          - name: chapters
+            label: Chapters
+            type: object
+            list: true
+            required: true
+            fields:
+              - { name: heading, label: Chapter heading, type: string }
+              - { name: paragraphs, label: Text (one entry per paragraph), type: text, list: true, required: true }
           - { name: question, label: Closing question, type: string, description: 'Put a word between *asterisks* to emphasise it, e.g. *your*.' }
           - { name: signature, label: Signature, type: string }
 
