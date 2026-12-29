@@ -8,9 +8,12 @@ dist/
 .DS_Store
 Thumbs.db
 
-# Internal material: kept locally and in the private archive repo, never in the public repo
-claude.md
+# Internal material: lives in intern/ (its own private repo, Smest75/hrshakers-internal).
+# Never commit any of this to the public repo.
+intern/
 CLAUDE.md
+claude.md
+# Old locations, kept ignored as a safety net
 docs/
 input/
 design/
