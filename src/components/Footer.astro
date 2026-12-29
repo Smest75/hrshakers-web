@@ -18,7 +18,6 @@ const year = new Date().getFullYear();
       </address>
     </div>
     <ul class="foot-links">
-      <li><a href={`mailto:${company.email}`}>{company.email}</a></li>
       {company.phone && <li><a href={`tel:${company.phone.replace(/\s+/g, '')}`}>{company.phone}</a></li>}
       {company.linkedinCompany && <li><a href={company.linkedinCompany}>LinkedIn</a></li>}
       {company.founder.linkedin && <li><a href={company.founder.linkedin}>{company.founder.name} on LinkedIn</a></li>}

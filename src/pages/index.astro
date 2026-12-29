@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Eyebrow from '../components/Eyebrow.astro';
 import HeroIllustration from '../components/HeroIllustration.astro';
 import WhyIllustration from '../components/WhyIllustration.astro';
+import StoryIllustration from '../components/StoryIllustration.astro';
 import heroBackground from '../assets/images/hero-background.jpg';
 import { getCompany, getHomepage, inlineEmphasis } from '../lib/site';
 import * as schema from '../lib/schema';
@@ -95,10 +96,13 @@ const jsonLd = schema.graph([
       </div>
       <div class="spine-body story-text">
         <blockquote class="pq pull"><p>{story.quote}</p></blockquote>
-        {story.chapters.map((c) => (
+        {story.chapters.map((c, i) => (
           <div class="story-chapter">
-            {c.heading && <h3>{c.heading}</h3>}
-            {c.paragraphs.map((p) => <p>{p}</p>)}
+            <div class="chapter-text">
+              {c.heading && <h3>{c.heading}</h3>}
+              {c.paragraphs.map((p) => <p>{p}</p>)}
+            </div>
+            {i < 3 && <div class="chapter-art"><StoryIllustration n={i + 1} /></div>}
           </div>
         ))}
         {story.question && <p class="story-question" set:html={inlineEmphasis(story.question)} />}
@@ -191,7 +195,6 @@ const jsonLd = schema.graph([
         <ul class="contact-list">
           <li><span class="contact-kind">Email</span><a class="contact-value" href={mailto}>{company.email}</a></li>
           {company.phone && <li><span class="contact-kind">Phone</span><a class="contact-value" href={`tel:${company.phone.replace(/\s+/g, '')}`}>{company.phone}</a></li>}
-          {company.founder.linkedin && <li><span class="contact-kind">LinkedIn</span><a class="contact-value" href={company.founder.linkedin}>{company.founder.name}</a></li>}
         </ul>
       </div>
     </div>
