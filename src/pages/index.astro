@@ -1,0 +1,194 @@
+---
+import { Image, getImage } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import HeroIllustration from '../components/HeroIllustration.astro';
+import WhyIllustration from '../components/WhyIllustration.astro';
+import heroBackground from '../assets/images/hero-background.jpg';
+import { getCompany, getHomepage, inlineEmphasis } from '../lib/site';
+import * as schema from '../lib/schema';
+
+const company = await getCompany();
+const home = await getHomepage();
+const site = Astro.site!;
+const url = new URL('/', site).toString();
+
+const heroBg = await getImage({ src: heroBackground, width: 1440, format: 'webp', quality: 70 });
+const founderImage = await getImage({ src: home.founder.photo, width: 400, format: 'jpg' });
+
+const { hero, challenges, services, story, founder, why, faq, contact, testimonials } = home;
+const mailto = `mailto:${company.email}${contact.emailSubject ? `?subject=${encodeURIComponent(contact.emailSubject)}` : ''}`;
+
+const jsonLd = schema.graph([
+  schema.organization(company, site, new URL('/apple-touch-icon.png', site).toString()),
+  schema.founder(company, site, new URL(founderImage.src, site).toString(), founder.role),
+  schema.website(company, site),
+  schema.webPage({ url, title: home.seo.title, description: home.seo.description, site }),
+  ...schema.services(home, site),
+  ...(faq.items.length ? [schema.faqPage(home, url)] : []),
+]);
+---
+<BaseLayout title={home.seo.title} description={home.seo.description} jsonLd={jsonLd}>
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="hero-photo" aria-hidden="true" style={`--hero-bg: url('${heroBg.src}')`}></div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <Eyebrow onDark>{hero.eyebrow}</Eyebrow>
+        <h1 id="hero-heading">{hero.heading}</h1>
+        <p class="sub">{hero.subheading}</p>
+        <p class="what">{hero.introduction}</p>
+        <div class="cta-row">
+          <a class="btn btn-ghost" href="#work">{hero.secondaryCtaLabel}</a>
+          <a class="btn btn-primary" href="#contact">{hero.primaryCtaLabel} <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <Image class="portrait" src={hero.portrait} alt={hero.portraitAlt} width={330} height={330} loading="eager" fetchpriority="high" />
+        <HeroIllustration />
+      </div>
+    </div>
+  </section>
+
+  <!-- CHALLENGES -->
+  <section class="band band-alt" aria-labelledby="challenges-heading">
+    <div class="wrap">
+      <Eyebrow>{challenges.eyebrow}</Eyebrow>
+      <h2 id="challenges-heading" class="section-heading">{challenges.heading}</h2>
+      <p class="section-intro">{challenges.introduction}</p>
+      <ul class="facing-grid">
+        {challenges.items.map((item) => <li class="facing-item">{item}</li>)}
+      </ul>
+      <p class="facing-close">
+        {challenges.closingLead && <><strong>{challenges.closingLead}</strong>{' '}</>}{challenges.closing}
+      </p>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="band" id="work" aria-labelledby="work-heading">
+    <div class="wrap">
+      <Eyebrow>{services.eyebrow}</Eyebrow>
+      <h2 id="work-heading" class="section-heading" style="font-size:32px">{services.heading}</h2>
+      <div class="service-grid">
+        {services.items.map((s) => (
+          <article class="service-card">
+            <h3>{s.title}</h3>
+            <p class="subtitle">{s.subtitle}</p>
+            <p class="question">{s.question}</p>
+            <p class="promise">{s.promise}</p>
+            <ul>{s.points.map((p) => <li>{p}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+      <p class="services-close">
+        {services.closingLead && <>{services.closingLead}{' '}</>}<a href="#contact">{services.closingLinkLabel}</a>{services.closing && <>{' '}{services.closing}</>}
+      </p>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="band band-alt" id="about" aria-labelledby="about-heading">
+    <div class="wrap spine">
+      <div class="spine-label">
+        <Eyebrow as="h2" id="about-heading">{story.eyebrow}</Eyebrow>
+      </div>
+      <div class="spine-body story-text">
+        <blockquote class="pq pull"><p>{story.quote}</p></blockquote>
+        {story.paragraphs.map((p) => <p>{p}</p>)}
+        {story.question && <p class="story-question" set:html={inlineEmphasis(story.question)} />}
+        {story.signature && <p class="signature">{story.signature}</p>}
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUNDER -->
+  <section class="band" id="founder" aria-labelledby="founder-heading">
+    <div class="wrap">
+      <div class="f-head">
+        <Image class="founder-photo" src={founder.photo} alt={founder.photoAlt} width={264} height={264} />
+        <div>
+          <p class="founder-name" style="margin-top:0">{founder.eyebrow}</p>
+          <h2 id="founder-heading">{founder.name}</h2>
+          <p class="f-role">{founder.role}</p>
+        </div>
+      </div>
+      <div class="f-grid">
+        <div class="stat-card">
+          <p class="stat" style="margin:0"><b>{founder.statValue}</b><span>{founder.statLabel}</span></p>
+          <ul class="keys">{founder.keyPoints.map((k) => <li>{k}</li>)}</ul>
+        </div>
+        <div class="f-box">
+          <h3>{founder.resultsHeading}</h3>
+          <ul class="dot-list">{founder.results.map((r) => <li>{r}</li>)}</ul>
+        </div>
+      </div>
+      {founder.personal && <p class="f-personal">{founder.personal}</p>}
+      {founder.closing && <p class="founder-close">{founder.closing}</p>}
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="story" id="why" aria-labelledby="why-heading">
+    <div class="wrap story-grid">
+      <div class="story-art"><WhyIllustration /></div>
+      <div>
+        <Eyebrow>{why.eyebrow}</Eyebrow>
+        <h2 id="why-heading">{why.heading}</h2>
+        {why.paragraphs.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS (only when approved quotes exist) -->
+  {testimonials.length > 0 && (
+    <section class="band band-alt" aria-labelledby="testimonials-heading">
+      <div class="wrap">
+        <h2 id="testimonials-heading" class="section-heading">What clients say</h2>
+        <div class="quotes">
+          {testimonials.map((t) => (
+            <figure class="quote-card">
+              <blockquote><p style="margin:0">{t.quote}</p></blockquote>
+              <figcaption>{t.name ? `${t.name}, ${t.role}` : t.role}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- FAQ -->
+  {faq.items.length > 0 && (
+    <section class="band" id="faq" aria-labelledby="faq-heading">
+      <div class="wrap spine">
+        <div class="spine-label"><Eyebrow>{faq.eyebrow}</Eyebrow></div>
+        <div class="faq-list">
+          <h2 id="faq-heading" class="faq-title">{faq.heading}</h2>
+          {faq.items.map((f) => (
+            <details class="faq-item">
+              <summary><span>{f.question}</span><span class="faq-plus" aria-hidden="true"></span></summary>
+              <p>{f.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- CONTACT -->
+  <section class="cta-band" id="contact" aria-labelledby="contact-heading">
+    <div class="wrap">
+      <Eyebrow onDark mark={false}>{contact.eyebrow}</Eyebrow>
+      <h2 id="contact-heading">{contact.heading}</h2>
+      <p>{contact.text}</p>
+      <div class="contact-card">
+        <p class="contact-lead">{contact.ctaLabel}</p>
+        <ul class="contact-list">
+          <li><span class="contact-kind">Email</span><a class="contact-value" href={mailto}>{company.email}</a></li>
+          {company.phone && <li><span class="contact-kind">Phone</span><a class="contact-value" href={`tel:${company.phone.replace(/\s+/g, '')}`}>{company.phone}</a></li>}
+          {company.founder.linkedin && <li><span class="contact-kind">LinkedIn</span><a class="contact-value" href={company.founder.linkedin}>{company.founder.name}</a></li>}
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

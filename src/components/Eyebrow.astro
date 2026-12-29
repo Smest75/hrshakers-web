@@ -1,0 +1,6 @@
+---
+import Mark from './Mark.astro';
+interface Props { onDark?: boolean; mark?: boolean; as?: 'span' | 'h2'; id?: string }
+const { onDark = false, mark = true, as: Tag = 'span', id } = Astro.props;
+---
+<Tag id={id} class:list={['eyebrow', { 'on-dark': onDark }]}>{mark && <Mark />}<slot /></Tag>

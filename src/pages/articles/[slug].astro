@@ -1,0 +1,80 @@
+---
+import { render } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getArticles, getCompany, formatDate } from '../../lib/site';
+import * as schema from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const articles = await getArticles();
+  return articles.map((article) => ({ params: { slug: article.id }, props: { article } }));
+}
+
+const { article } = Astro.props;
+const { Content } = await render(article);
+const { title, description, publishedDate, modifiedDate, author, image, imageAlt, draft } = article.data;
+const company = await getCompany();
+const site = Astro.site!;
+const url = new URL(`/articles/${article.id}`, site).toString();
+const ogImage = image ? (await getImage({ src: image, width: 1200, height: 630, fit: 'cover', format: 'jpg' })).src : undefined;
+const isFounder = author === company.founder.name;
+const iso = (d: Date) => d.toISOString().slice(0, 10);
+
+const jsonLd = schema.graph([
+  {
+    '@type': 'BlogPosting',
+    '@id': `${url}#article`,
+    headline: title,
+    description,
+    url,
+    mainEntityOfPage: url,
+    inLanguage: 'en',
+    datePublished: publishedDate.toISOString(),
+    dateModified: (modifiedDate ?? publishedDate).toISOString(),
+    author: isFounder ? { '@id': new URL('/#founder', site).toString() } : { '@type': 'Person', name: author },
+    publisher: { '@id': new URL('/#organization', site).toString() },
+    ...(ogImage && { image: new URL(ogImage, site).toString() }),
+  },
+  schema.breadcrumbs([
+    { name: 'Home', url: new URL('/', site).toString() },
+    { name: 'Articles', url: new URL('/articles', site).toString() },
+    { name: title, url },
+  ]),
+]);
+---
+<BaseLayout
+  title={`${title} – HR Shakers`}
+  description={description}
+  ogType="article"
+  ogImage={ogImage}
+  ogImageAlt={imageAlt}
+  jsonLd={jsonLd}
+  noindex={draft}
+  articleMeta={{ published: publishedDate, modified: modifiedDate, author }}
+>
+  <article class="wrap">
+    <header class="page-head">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/articles">Articles</a></li>
+          <li aria-current="page">{title}</li>
+        </ol>
+      </nav>
+      {draft && <p class="meta"><strong>Draft – not published</strong></p>}
+      <h1>{title}</h1>
+      <p class="lede">{description}</p>
+      <p class="meta">
+        By {isFounder ? <a href="/#founder">{author}</a> : author} ·
+        Published <time datetime={iso(publishedDate)}>{formatDate(publishedDate)}</time>
+        {modifiedDate && <> · Updated <time datetime={iso(modifiedDate)}>{formatDate(modifiedDate)}</time></>}
+      </p>
+    </header>
+    {image && (
+      <figure class="article-figure">
+        <Image src={image} alt={imageAlt ?? ''} widths={[600, 900, 1200]} sizes="(max-width: 960px) 100vw, 900px" loading="eager" />
+      </figure>
+    )}
+    <div class="prose"><Content /></div>
+  </article>
+</BaseLayout>

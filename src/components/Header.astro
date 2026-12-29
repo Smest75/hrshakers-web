@@ -1,0 +1,54 @@
+---
+import Mark from './Mark.astro';
+import { cleanPath } from '../lib/site';
+
+// Navigation is fixed site structure, not CMS content.
+// On the homepage the links are in-page anchors; on other pages they point back to the homepage.
+const isHome = cleanPath(Astro.url.pathname) === '/';
+const base = isHome ? '' : '/';
+const links = [
+  { href: `${base}#work`, label: 'What we do' },
+  { href: `${base}#about`, label: 'About us' },
+  { href: `${base}#why`, label: 'Why HR Shakers' },
+];
+---
+<header class="site">
+  <div class="nav">
+    <a class="brand" href="/" aria-current={isHome ? 'page' : undefined}>
+      <Mark />
+      <span><b>HR</b> <span>Shakers</span></span>
+    </a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">
+      <span class="visually-hidden">Menu</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <nav class="links" id="nav-links" aria-label="Main">
+      <ul>
+        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        <li><a class="nav-cta" href={`${base}#contact`}>Get in touch</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('menu-btn');
+  const nav = document.getElementById('nav-links');
+  if (btn && nav) {
+    const setOpen = (open: boolean) => {
+      nav.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', String(open));
+    };
+    btn.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+    nav.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a')) setOpen(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && nav.classList.contains('open')) {
+        setOpen(false);
+        btn.focus();
+      }
+    });
+    matchMedia('(min-width: 861px)').addEventListener('change', () => setOpen(false));
+  }
+</script>

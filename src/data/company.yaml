@@ -1,0 +1,21 @@
+# Company information. Used in the footer, contact links and structured data (JSON-LD).
+# Leave optional fields empty ('') until the information is confirmed. Empty fields are not shown.
+name: HR Shakers
+description: HR and leadership consultancy based in Norway, helping organisations succeed with change and deliver results through leadership, culture, team and project team development and strategic HR.
+email: trude.solvang@hrshakers.com
+phone: ''
+orgNumber: '936984207'
+vatRegistered: false
+# The register the company is listed in, e.g. Foretaksregisteret (required by ehandelsloven § 8).
+register: ''
+# Not shown on the site for now.
+address:
+  street: ''
+  postalCode: ''
+  city: ''
+  country: Norway
+linkedinCompany: ''
+founder:
+  name: Trude Solvang
+  jobTitle: Founder
+  linkedin: https://www.linkedin.com/in/trude-solvang/

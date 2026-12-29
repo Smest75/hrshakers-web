@@ -1,0 +1,28 @@
+---
+import { getCompany, formatOrgNumber } from '../lib/site';
+
+const company = await getCompany();
+const a = company.address;
+const addressLine = [a.street, [a.postalCode, a.city].filter(Boolean).join(' '), a.street || a.city ? a.country : '']
+  .filter(Boolean)
+  .join(', ');
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap foot-row">
+    <div>
+      <span class="foot-brand">© {year} {company.name}</span>
+      <address class="foot-legal">
+        Org. nr. {formatOrgNumber(company.orgNumber)}{company.vatRegistered && ' MVA'}{company.register && ` (${company.register})`}
+        {addressLine && <><br />{addressLine}</>}
+      </address>
+    </div>
+    <ul class="foot-links">
+      <li><a href={`mailto:${company.email}`}>{company.email}</a></li>
+      {company.phone && <li><a href={`tel:${company.phone.replace(/\s+/g, '')}`}>{company.phone}</a></li>}
+      {company.linkedinCompany && <li><a href={company.linkedinCompany}>LinkedIn</a></li>}
+      {company.founder.linkedin && <li><a href={company.founder.linkedin}>{company.founder.name} on LinkedIn</a></li>}
+      <li><a href="/privacy">Privacy</a></li>
+    </ul>
+  </div>
+</footer>

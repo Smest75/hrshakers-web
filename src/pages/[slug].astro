@@ -1,0 +1,27 @@
+---
+// Simple text pages from src/content/pages (e.g. privacy).
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { formatDate } from '../lib/site';
+import * as schema from '../lib/schema';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('pages');
+  return pages.map((page) => ({ params: { slug: page.id }, props: { page } }));
+}
+
+const { page } = Astro.props;
+const { Content } = await render(page);
+const site = Astro.site!;
+const url = new URL(`/${page.id}`, site).toString();
+const jsonLd = schema.graph([schema.webPage({ url, title: page.data.title, description: page.data.description, site })]);
+---
+<BaseLayout title={`${page.data.title} – HR Shakers`} description={page.data.description} jsonLd={jsonLd}>
+  <div class="wrap">
+    <header class="page-head">
+      <h1>{page.data.title}</h1>
+      {page.data.modifiedDate && <p class="meta">Last updated <time datetime={page.data.modifiedDate.toISOString().slice(0, 10)}>{formatDate(page.data.modifiedDate)}</time></p>}
+    </header>
+    <div class="prose"><Content /></div>
+  </div>
+</BaseLayout>
